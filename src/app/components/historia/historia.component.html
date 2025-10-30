@@ -1,0 +1,42 @@
+<div class="historia-container">
+    <div class="marvel-header">
+        <h1 class="marvel-title">Universo Cinematográfico Marvel</h1>
+        <div class="phase-selector">
+            <button *ngFor="let phase of marvelPhases; let i = index" 
+                    [class.active]="currentPhase === i"
+                    (click)="changePhase(i)">
+                {{phase.phase}}
+            </button>
+        </div>
+    </div>
+
+    <div class="phase-display" *ngIf="selectedPhase">
+        <div class="phase-content">
+            <div class="phase-info">
+                <h2>{{selectedPhase?.title || ''}}</h2>
+                <div class="year-badge">{{selectedPhase?.year || ''}}</div>
+                <p class="phase-description">{{selectedPhase?.description || ''}}</p>
+                
+                <div class="key-events">
+                    <h3>Eventos Clave</h3>
+                    <ul>
+                        <li *ngFor="let event of selectedPhase.keyEvents">{{event}}</li>
+                    </ul>
+                </div>
+
+                <div class="main-heroes">
+                    <h3>Héroes Principales</h3>
+                    <div class="heroes-grid">
+                        <span *ngFor="let hero of selectedPhase.mainHeroes" class="hero-badge">
+                            {{hero}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase-image">
+                <img [src]="selectedPhase?.image || ''" [alt]="selectedPhase?.title || ''">
+            </div>
+        </div>
+    </div>
+</div>

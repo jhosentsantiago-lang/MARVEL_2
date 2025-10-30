@@ -1,0 +1,560 @@
+.marvel-background {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    padding: 2rem 0;
+    overflow: hidden;
+}
+
+.marvel-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(0, 0, 255, 0.1) 0%, transparent 50%);
+    animation: backgroundPulse 10s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes backgroundPulse {
+    0% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0.3; }
+}
+
+.header-section {
+    background: linear-gradient(45deg, #2b2d42 0%, #1a1b2e 100%);
+    padding: 3rem 1rem;
+    margin: -2rem -2rem 2rem -2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.header-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255,255,255,0.05) 30%,
+        rgba(255,255,255,0.1) 50%,
+        rgba(255,255,255,0.05) 70%,
+        transparent 100%
+    );
+    animation: rotateGradient 10s linear infinite;
+    transform-origin: center;
+}
+
+.header-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at top left, rgba(255,0,0,0.1) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(0,0,255,0.1) 0%, transparent 50%);
+    animation: pulseBackground 8s ease-in-out infinite;
+}
+
+@keyframes rotateGradient {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseBackground {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.title-container {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-title {
+    color: white;
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 auto 1rem;
+    text-align: center;
+    width: 100%;
+    display: block;
+    position: relative;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3),
+                 0 0 20px rgba(255,255,255,0.2),
+                 0 0 30px rgba(255,255,255,0.1);
+    animation: glowText 2s ease-in-out infinite;
+    letter-spacing: 4px;
+}
+
+.title-decoration {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        #ff3366 25%,
+        #ffffff 50%,
+        #3366ff 75%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmerLine 3s linear infinite;
+    border-radius: 2px;
+}
+
+.intro-text {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: center;
+    width: 100%;
+    display: block;
+    padding: 1rem;
+    position: relative;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+    animation: floatText 4s ease-in-out infinite;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.1) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes glowText {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255,255,255,0.3),
+                     0 0 20px rgba(255,255,255,0.2),
+                     0 0 30px rgba(255,255,255,0.1);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255,255,255,0.5),
+                     0 0 30px rgba(255,255,255,0.3),
+                     0 0 40px rgba(255,255,255,0.2);
+    }
+}
+
+@keyframes shimmerLine {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes floatText {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.logo-container {
+    margin: 2rem auto;
+    max-width: 300px;
+    position: relative;
+}
+
+.logo-frame {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.logo-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.logo-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .intro-text {
+        font-size: 1.1rem;
+    }
+    
+    .header-section {
+        padding: 2rem 1rem;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.text-center {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.1);
+    transition: transform 0.3s ease;
+}
+
+.text-center:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,123,255,0.15);
+}
+
+/* Estilos del carrusel */
+.carousel {
+    margin-bottom: 3rem;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.carousel-inner {
+    border-radius: 15px;
+}
+
+.carousel {
+    max-width: 600px; /* Ancho máximo del carrusel */
+    margin: 0 auto; /* Centrar el carrusel */
+}
+
+.carousel-item {
+    height: auto; /* Altura automática */
+    background-color: #f8f9fa; /* Fondo suave para el carrusel */
+}
+
+.carousel-item img {
+    width: 100%;
+    height: auto;
+    max-height: 800px; /* Altura máxima para las imágenes */
+    object-fit: contain; /* Mantiene la proporción y muestra la imagen completa */
+    margin: 0 auto; /* Centra la imagen */
+    display: block;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.carousel:hover .carousel-control-prev,
+.carousel:hover .carousel-control-next {
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    padding: 20px;
+}
+
+/* Estilos para los indicadores */
+.carousel-indicators {
+    bottom: 20px;
+}
+
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 6px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.carousel-indicators button.active {
+    background-color: #fff;
+    transform: scale(1.2);
+    border-color: #007bff;
+}
+
+/* Añadir transición suave entre slides */
+.carousel-item {
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Efecto de fade para las imágenes */
+.carousel-fade .carousel-item {
+    opacity: 0;
+    transition-duration: .6s;
+    transition-property: opacity;
+}
+
+.carousel-fade .carousel-item.active,
+.carousel-fade .carousel-item-next.carousel-item-start,
+.carousel-fade .carousel-item-prev.carousel-item-end {
+    opacity: 1;
+}
+
+.carousel-fade .active.carousel-item-start,
+.carousel-fade .active.carousel-item-end {
+    opacity: 0;
+}
+
+/* Animación para las imágenes */
+.carousel-item {
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-item.active {
+    transform: scale(1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 300px;
+    }
+}
+
+.marvel-carousel {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #2c3e50 0%, #1a1a1a 100%);
+    padding: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.marvel-carousel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="white" /></svg>') 0 0/50px 50px;
+    opacity: 0.1;
+    animation: twinkling 3s infinite;
+}
+
+.comic-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.comic-logo {
+    width: 200px;
+    margin: 0 auto 2rem;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.comic-logo:hover {
+    transform: scale(1.1);
+}
+
+.marvel-logo {
+    width: 100%;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.comic-title {
+    font-family: 'Bangers', cursive;
+    font-size: 4rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 #ff0000,
+                 6px 6px 0 #000;
+    letter-spacing: 2px;
+    margin: 0;
+    transform: skew(-5deg);
+}
+
+.carousel-container {
+    perspective: 1000px;
+    padding: 2rem;
+}
+
+.comic-carousel {
+    transform-style: preserve-3d;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.carousel-item {
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.comic-frame {
+    position: relative;
+    border: 20px solid #fff;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5),
+                inset 0 0 30px rgba(0,0,0,0.3);
+    transform: rotate3d(0,1,0,0deg);
+    transition: transform 0.5s ease;
+}
+
+.comic-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.comic-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+                rgba(255,255,255,0.4) 0%,
+                transparent 50%,
+                rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+}
+
+.comic-indicators {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.comic-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #ff0000;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+}
+
+.comic-indicators button.active {
+    background-color: #ff0000;
+    transform: scale(1.2);
+}
+
+.comic-control {
+    width: 10%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-container:hover .comic-control {
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #ff0000;
+    border-radius: 50%;
+    padding: 20px;
+    background-size: 50%;
+}
+
+@keyframes twinkling {
+    0% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 0.1; }
+}

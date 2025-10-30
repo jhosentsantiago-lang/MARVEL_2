@@ -1,0 +1,288 @@
+.contenedor {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    color: white;
+    padding: 2rem;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+}
+
+.header-decoration {
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #e74c3c, transparent);
+    margin: 1rem auto;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.descripcion-galeria {
+    color: #ecf0f1;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.imagen-container {
+    position: relative;
+    overflow: hidden;
+    height: 300px; /* Altura fija para todas las imágenes */
+}
+
+.imagen-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Cambiado a contain para mostrar la imagen completa */
+    transition: transform 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.2); /* Fondo sutil para las imágenes */
+}
+
+.tarjeta:hover .imagen-container img {
+    transform: scale(1.1);
+}
+
+.info {
+    padding: 1.5rem;
+}
+
+.info h3 {
+    font-size: 1.5rem;
+    color: #e74c3c;
+    margin-bottom: 0.5rem;
+}
+
+.info .artista {
+    color: #3498db;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.info .descripcion {
+    color: #ecf0f1;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.gallery-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 2rem;
+    position: relative;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.gallery-header h1 {
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,0,0,0.5);
+    margin-bottom: 1rem;
+    font-family: 'Marvel', sans-serif;
+}
+
+.header-decoration {
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #e23636, transparent);
+    margin: 0 auto;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 400px;
+    perspective: 1000px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-item img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    padding: 1rem;
+    transition: transform 0.5s ease;
+}
+
+.item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .item-overlay {
+    transform: translateY(0);
+}
+
+.item-overlay h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.item-overlay p {
+    color: rgba(255,255,255,0.8);
+    transform: translateY(20px);
+    transition: transform 0.3s ease 0.1s;
+}
+
+.gallery-item:hover .item-overlay h3,
+.gallery-item:hover .item-overlay p {
+    transform: translateY(0);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 90%;
+    max-height: 90vh;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    box-shadow: 0 0 30px rgba(255,0,0,0.3);
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.modal-info {
+    color: white;
+}
+
+.modal-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #e23636;
+}
+
+.modal-info .artist {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+}

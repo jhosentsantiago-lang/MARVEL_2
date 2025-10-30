@@ -1,0 +1,30 @@
+<div class="gallery-container">
+    <div class="gallery-header">
+        <h1>Galería de Héroes Marvel</h1>
+        <div class="header-decoration"></div>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item" *ngFor="let art of fanArts" (click)="showImage(art)">
+            <div class="item-inner">
+                <img [src]="art.imagen" [alt]="art.titulo">
+                <div class="item-overlay">
+                    <h3>{{art.titulo}}</h3>
+                    <p>{{art.descripcion}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" [class.active]="isModalOpen" (click)="closeModal()">
+        <div class="modal-content" *ngIf="selectedImage">
+            <img [src]="selectedImage.imagen" [alt]="selectedImage.titulo">
+            <div class="modal-info">
+                <h2>{{selectedImage.titulo}}</h2>
+                <p class="artist">{{selectedImage.artista}}</p>
+                <p class="description">{{selectedImage.descripcion}}</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,391 @@
+.spiderman-background {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a237e 0%, #b71c1c 100%);
+    position: relative;
+    padding: 2rem 0;
+    overflow: hidden;
+}
+
+.web-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M20 1L1 20M20 1L39 20M20 39L1 20M20 39L39 20" stroke="rgba(255,255,255,0.1)" fill="none"/></svg>');
+    background-repeat: repeat;
+    pointer-events: none;
+}
+
+.content-container {
+    position: relative;
+    z-index: 1;
+    color: white;
+}
+
+.hero-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.hero-title h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    margin-bottom: 1rem;
+}
+
+.spider-logo {
+    font-size: 2rem;
+    transition: transform 0.5s ease;
+}
+
+.spider-logo.spin {
+    transform: rotate(360deg);
+}
+
+.spiderman-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto 3rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    transform: perspective(1000px) rotateY(0deg);
+    transition: transform 0.5s ease;
+}
+
+.spiderman-image-container:hover {
+    transform: perspective(1000px) rotateY(5deg);
+}
+
+.spiderman-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.spiderman-image.hover-effect {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(183, 28, 28, 0.3), rgba(26, 35, 126, 0.3));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-overlay.active {
+    opacity: 1;
+}
+
+.web-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M20 1L1 20M20 1L39 20M20 39L1 20M20 39L39 20" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/></svg>');
+    background-size: 50px 50px;
+    animation: webMove 20s linear infinite;
+}
+
+@keyframes webMove {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 50px 50px;
+    }
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: #ff1744;
+}
+
+.info-card.expanded {
+    grid-column: 1 / -1;
+    transform: scale(1.02);
+    background: rgba(183, 28, 28, 0.8);
+}
+
+.info-card h3 {
+    color: #ff1744;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.info-card p {
+    color: #fff;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.interactive-quote {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+blockquote {
+    font-size: 2rem;
+    font-style: italic;
+    color: #fff;
+    padding: 2rem;
+    border-left: 5px solid #ff1744;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin: 0;
+}
+
+blockquote.glow {
+    box-shadow: 0 0 20px #ff1744;
+    transform: scale(1.05);
+}
+
+.deadpool-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0f0f 0%, #2c1414 100%);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.deadpool-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20L0 20M20 20L40 20M20 0L20 20M20 20L20 40' stroke='rgba(255,0,0,0.1)' fill='none'/%3E%3C/svg%3E");
+    opacity: 0.1;
+}
+
+.hero-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.logo-container {
+    max-width: 150px;  /* Reduced from 400px */
+    margin: 0 auto;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+    animation: spinLogo 10s linear infinite;
+}
+
+@keyframes spinLogo {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.deadpool-logo {
+    width: 100%;
+    height: auto;
+}
+
+.speech-bubble {
+    background: white;
+    border-radius: 20px;
+    padding: 1rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    position: relative;
+    transform: rotate(-2deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    border: 10px solid transparent;
+    border-top-color: white;
+    transform: translateX(-50%);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.character-card {
+    perspective: 1000px;
+    height: 400px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+}
+
+.character-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    overflow: hidden;
+    background: #000;
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;  /* Changed from cover to contain */
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.card-front:hover img {
+    transform: scale(1.1);
+}
+
+.card-back {
+    background: #ff0000;
+    transform: rotateY(180deg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.info-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+}
+
+.powers-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.powers-list li {
+    background: rgba(255, 0, 0, 0.2);
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #ff0000;
+    color: white;
+    transition: transform 0.3s;
+}
+
+.powers-list li:hover {
+    transform: translateX(10px);
+    background: rgba(255, 0, 0, 0.3);
+}
+
+.quotes-section {
+    margin-top: 2rem;
+}
+
+.quote-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.quote-box p {
+    color: white;
+    margin: 1rem 0;
+    font-style: italic;
+    position: relative;
+    padding-left: 20px;
+}
+
+.quote-box p::before {
+    content: '"';
+    color: #ff0000;
+    font-size: 2rem;
+    position: absolute;
+    left: 0;
+    top: -5px;
+}
+
+h2 {
+    color: #ff0000;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero-title h1 {
+        font-size: 2rem;
+    }
+    
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+    
+    blockquote {
+        font-size: 1.5rem;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .character-card {
+        height: 300px;
+    }
+}
